@@ -172,9 +172,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
 
 /* ===== QUIZ ===== */
 let qi=0,score=0,wrong=[];
-function renderQ(){const b=$('#qbox');if(qi>=QS.length){const pc=Math.round(score/QS.length*100),rv=[...new Set(wrong)].sort();b.innerHTML=`<h3>Skor: ${score}/${QS.length} (${pc}%)</h3><p>${pc>=80?'Sangat baik! Kamu menguasai bab ini.':pc>=60?'Cukup baik. Ulas lagi bagian yang masih keliru.':'Ayo pelajari kembali materinya.'}</p>${rv.length?'<p>Ulas unit: '+rv.map(k=>`<button class="chip" data-u="${k}">Unit ${k+1}</button>`).join(' ')+'</p>':''}<button class="btn" id="re">Ulangi Kuis</button>`;$$('.chip').forEach(c=>c.onclick=()=>{go('materi');openUnit(+c.dataset.u)});$('#re').onclick=()=>{qi=0;score=0;wrong=[];renderQ()};return;}
- const q=QS[qi];b.innerHTML=`<small>Soal ${qi+1}/${QS.length}</small><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'<p id="fb"></p>';
- $$('.opt').forEach(o=>o.onclick=()=>{const k=+o.dataset.i,ok=k===q[2];if(ok)score++;else wrong.push(q[4]);$$('.opt').forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add('ok')});if(!ok)o.classList.add('no');
+function renderQ(){const b=$('#qbox');if(qi>=QS.length){const pc=Math.round(score/QS.length*100),rv=[...new Set(wrong)].sort();b.innerHTML=`<div class="score-big">${pc}%</div><h3>Skor: ${score}/${QS.length}</h3><p>${pc>=80?'Sangat baik! Kamu menguasai bab ini.':pc>=60?'Cukup baik. Ulas lagi bagian yang masih keliru.':'Ayo pelajari kembali materinya.'}</p>${rv.length?'<p>Ulas unit: '+rv.map(k=>`<button class="chip" data-u="${k}">Unit ${k+1}</button>`).join(' ')+'</p>':''}<button class="btn" id="re">Ulangi Kuis</button>`;$('.chip').forEach(c=>c.onclick=()=>{go('materi');openUnit(+c.dataset.u)});$('#re').onclick=()=>{qi=0;score=0;wrong=[];renderQ()};return;}
+ const q=QS[qi];$('#qprog i').style.width=(qi/QS.length*100)+'%';b.innerHTML=`<small>Soal ${qi+1}/${QS.length}</small><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'<p id="fb"></p>';
+ $('.opt').forEach(o=>o.onclick=()=>{const k=+o.dataset.i,ok=k===q[2];if(ok)score++;else wrong.push(q[4]);$('.opt').forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add('ok')});if(!ok)o.classList.add('no');$('#qprog i').style.width=((qi+1)/QS.length*100)+'%';
   $('#fb').innerHTML=`${ok?' Benar.':' Kurang tepat.'} ${q[3]}<br><button class="btn" id="nx">Lanjut</button>`;$('#nx').onclick=()=>{qi++;renderQ()};});}
 
 /* ===== ANIMATION ===== */

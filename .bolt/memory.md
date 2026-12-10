@@ -9,37 +9,27 @@
 
 ## Brand personality & voice
 
-- Tema edukatif-eksploratif "angkasa": hero animasi bintang + tata surya, terasa megah & saintifik.
+- Tema edukatif-eksploratif "angkasa": megah, saintifik, kini lebih premium & immersive.
 - Voice konten: instruksional, ramah pelajar.
 
 ## Visual design & UX direction
 
-- Dark space theme — navy gelap dengan aksen emas/amber, glassmorphism.
-- Tipografi: Space Grotesk (judul) + Inter (teks), skala font responsif via `clamp`.
-- Animasi existing: fade antar halaman, reveal on scroll, ripple tombol, parallax bintang mengikuti mouse, hover states.
-- Aksesibilitas sebagian ada: `aria-label`, `aria-modal`, `prefers-reduced-motion`.
-- Area perbaikan teridentifikasi (belum dieksekusi, ditunda sampai user beri instruksi):
-  - Kontras teks abu-abu redup di latar gelap perlu dinaikkan.
-  - Hero mobile: ilustrasi tata surya menyusut jadi kotak ~300px — perlu diredesain.
-  - Sidebar materi mobile makan ruang; status "selesai" kartu unit hanya via warna (butuh ikon/centang).
-  - Paragraf materi terlalu padat; butuh spacing lebih lega.
-  - Hierarki warna monoton (semuanya gradasi emas); butuh variasi aksi sekunder.
-  - Kuis tanpa indikator progres; bisa tambah animasi skor/hasil. Transisi slide antar-unit opsional.
+- **Redesign tahap 2 "Cosmic Observatory" selesai dieksekusi & dilaporkan**: latar cosmic black → navy, glow atmosferik lembut, aksen ganda (emas = identitas/aksi utama; **electric blue** = fokus, progres, indikator aktif) — akhir dari gradasi emas monoton.
+- Tipografi: Space Grotesk (judul) + Inter (teks), skala `clamp`.
+- Hasil redesign per section: hero dengan gradien emas terpoles + tata surya 340px di mobile; nav bersih dengan underline emas & menu mobile panel; kartu unit punya ikon centang saat selesai + label eyebrow biru; kolom baca materi lebih lega; timeline & lab memakai panel beraksen emas-biru, slider biru; kuis punya bar progres biru + animasi skor; glosarium 2 kolom desktop.
+- Kontras teks redup (caption, footer, abu) sudah dinaikkan.
+- Animasi tetap fade antar halaman, reveal on scroll, parallax bintang, glow subtle pada tombol; semua menghormati `prefers-reduced-motion`.
+- Preferensi user: layout dinamis, hindari kesan kumpulan card seragam; desain tetap ringan.
 
 ## Decisions, constraints & rationale
 
-- **Teknologi dikunci**: HTML/CSS/JS vanilla; user melarang perubahan struktur tanpa alasan teknis, penghapusan fitur/konten, atau perubahan kode sebelum laporan disetujui.
-- Struktur: `index.html` (satu halaman, 7 section), `style.css`, `script.js` (data materi/glosarium/quiz hard-coded), `assets/unit1–6.jpg`.
-- **Langkah 1 (fix preview) SELESAI dan dilaporkan**:
-  - Ditambahkan: `package.json` (dev/build/preview, Vite devDependency), `vite.config.mjs` (kompatibel Vercel: build → folder `dist`), `.gitignore` (`dist`).
-  - Satu perubahan wajib di `index.html`: atribut `type="module"` pada tag script (tanpa itu Vite mengabaikan JS saat build produksi). Tampilan & fungsi tidak berubah.
-  - Pengujian: build produksi sukses, server lokal merespons 200 untuk HTML/CSS/JS/gambar, error "Could not read package.json" hilang.
-- Ditemukan (belum diperbaiki): tag `</ul>` penutup tak berpasangan di section Glosarium (baris 83).
-- Tidak ada backend — semua data tetap hard-coded/localStorage.
+- **Teknologi dikunci**: HTML/CSS/JS vanilla; dilarang menghapus fitur/konten, mengubah fungsi JS, sistem navigasi, atau struktur tanpa kebutuhan; perubahan kode butuh persetujuan laporan/proposal dulu.
+- Struktur: `index.html` (7 section), `style.css`, `script.js` (data hard-coded), `assets/unit1–6.jpg`; Vite dev tooling (`package.json`, `vite.config.mjs` → build ke `dist`, `.gitignore`) sudah terpasang & build sukses; script `index.html` memakai `type="module"`.
+- Tag `</ul>` tak berpasangan di Glosarium sudah dibersihkan saat redesign.
+- Tidak ada backend — data tetap hard-coded/localStorage.
 
 ## Open questions & assumptions
 
-- **Menunggu instruksi user** sebelum masuk tahap redesign (user eksplisit melarang lanjut sendiri).
-- Urutan/dampak perbaikan daftar redesign belum dikonfirmasi; fix `</ul>` Glosarium juga tertunda.
-- Apakah unit dianggap "selesai" begitu dibuka memang diinginkan, atau harus setelah membaca sampai akhir?
-- Asumsi: audiens utama pelajar Indonesia; deployment Vercel via build command `npm run build`, output `dist`.
+- **Menunggu feedback user** atas hasil redesign (intensitas glow, warna aksen biru) sebelum lanjut ke tahap berikutnya.
+- Status unit "selesai" begitu dibuka belum dikonfirmasi memang diinginkan.
+- Asumsi: audiens utama pelajar Indonesia; deployment Vercel via `npm run build`, output `dist`.
