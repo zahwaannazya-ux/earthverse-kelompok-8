@@ -106,9 +106,9 @@ Object.keys(POST).forEach(k=>UNITS[k].b=UNITS[k].b.concat(POST[k]));
 GLOS.push(['Aerosol','Partikel sangat halus di atmosfer, mis. dari letusan gunung api.'],['Efek rumah kaca','Penahanan sebagian panas oleh gas tertentu di atmosfer.'],['Ozon','Gas di stratosfer yang menyerap sebagian besar sinar ultraviolet.'],['Planetesimal','Benda kecil (berukuran kilometer) tahap awal pembentukan planet.'],['Siklus air','Perpindahan air antara hidrosfer, atmosfer, litosfer, dan biosfer.'],['Stromatolit','Struktur berlapis hasil aktivitas mikroba purba.'],['Zona waktu','Wilayah dengan waktu standar yang sama (±15° bujur per jam).']);
 
 /* ===== NAVIGATION ===== */
-function go(p){$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
-$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
-$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(p){$$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
+$$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+$$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#burger').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('scroll',()=>{const h=document.documentElement;$('#readbar').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%';$('#top').style.display=scrollY>300?'block':'none';});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -116,7 +116,7 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 /* ===== UNITS & PROGRESS ===== */
 let cur=null;const done=new Set(store.get('done',[]));
 function progress(){const p=Math.round(done.size/UNITS.length*100);$('#pct').textContent=p+'%';$('#pfill').style.width=p+'%';store.set('done',[...done]);renderDash();}
-function renderDash(){$('#dash').innerHTML=UNITS.map((u,i)=>`<div class="unit ${done.has(i)?'done':''}" data-i="${i}"><b>Unit ${i+1}</b><br>${u.t}<br><small>${u.g}</small></div>`).join('');$$('.unit').forEach(e=>e.onclick=()=>{go('materi');openUnit(+e.dataset.i)});}
+function renderDash(){$('#dash').innerHTML=UNITS.map((u,i)=>i===0?`<div class="unit feat ${done.has(i)?'done':''}" data-i="${i}"><b>01</b><div class="ft">${u.t}<small>${u.g}</small></div></div>`:`<div class="unit ${done.has(i)?'done':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><div>${u.t}<small>${u.g}</small></div></div>`).join('');$$('.unit').forEach(e=>e.onclick=()=>{go('materi');openUnit(+e.dataset.i)});}
 function renderSide(q=''){q=q.toLowerCase();$('#side').innerHTML=UNITS.map((u,i)=>[i,u]).filter(([i,u])=>(u.t+u.b.join(' ')+u.q).toLowerCase().includes(q)).map(([i,u])=>`<li data-i="${i}" class="${i===cur?'on':''}">${i+1}. ${u.t}</li>`).join('')||'<li>Tidak ditemukan</li>';$$('#side li[data-i]').forEach(l=>l.onclick=()=>openUnit(+l.dataset.i));}
 $('#search').oninput=e=>renderSide(e.target.value);
 function recap(){return `<h3>Peta Konsep</h3><div class="chips">${UNITS.slice(0,6).map((u,k)=>`<button class="chip" data-u="${k}">${k+1}. ${u.t}</button>`).join('<span>→</span>')}</div><h3>Ringkasan</h3><ul>${UNITS.slice(0,6).map(u=>`<li>${u.s}</li>`).join('')}</ul><h3>Refleksi Pembelajaran</h3>${['Konsep apa yang paling mengubah cara pandangmu tentang Bumi?','Fenomena apa di sekitarmu yang kini bisa kamu jelaskan?','Bagian mana yang masih membingungkan?'].map((q,k)=>`<label>${q}<textarea data-r="${k}" rows="2"></textarea></label>`).join('')}<p id="rs" class="gold"></p>`;}
@@ -131,13 +131,13 @@ function openUnit(i){cur=i;const u=UNITS[i];
  $('#content').innerHTML=h;
  $$('#content .tabs button').forEach(b=>b.onclick=()=>{$$('#content .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#tabc').textContent=u.tab[b.dataset.k][1]});
  if($('#chk'))$('#chk').onclick=()=>{$('#ans').hidden=!$('#ans').hidden};
- $$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
- const R=store.get('refl',{});$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
+ $$$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
+ const R=store.get('refl',{});$$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
  $('#prev').onclick=()=>openUnit(i-1);$('#next').onclick=()=>i<UNITS.length-1?openUnit(i+1):go('quiz');
  done.add(i);renderSide($('#search').value);progress();scrollTo(0,0);reveal();}
 
 /* ===== LAB ===== */
-$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
+$$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
 function rotDraw(){const c=$('#cr'),x=c.getContext('2d'),a=+$('#ra').value*Math.PI/180,R=130,cx=180,cy=180;
  x.clearRect(0,0,360,360);x.fillStyle='#E7D8B9';x.beginPath();x.arc(350,180,10,0,7);x.fill();
  x.fillStyle='#315575';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
@@ -172,9 +172,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
 
 /* ===== QUIZ ===== */
 let qi=0,score=0,wrong=[];
-function renderQ(){const b=$('#qbox');if(qi>=QS.length){const pc=Math.round(score/QS.length*100),rv=[...new Set(wrong)].sort();b.innerHTML=`<div class="score-big">${pc}%</div><h3>Skor: ${score}/${QS.length}</h3><p>${pc>=80?'Sangat baik! Kamu menguasai bab ini.':pc>=60?'Cukup baik. Ulas lagi bagian yang masih keliru.':'Ayo pelajari kembali materinya.'}</p>${rv.length?'<p>Ulas unit: '+rv.map(k=>`<button class="chip" data-u="${k}">Unit ${k+1}</button>`).join(' ')+'</p>':''}<button class="btn" id="re">Ulangi Kuis</button>`;$('.chip').forEach(c=>c.onclick=()=>{go('materi');openUnit(+c.dataset.u)});$('#re').onclick=()=>{qi=0;score=0;wrong=[];renderQ()};return;}
+function renderQ(){const b=$('#qbox');if(qi>=QS.length){const pc=Math.round(score/QS.length*100),rv=[...new Set(wrong)].sort();b.innerHTML=`<div class="score-big">${pc}%</div><h3>Skor: ${score}/${QS.length}</h3><p>${pc>=80?'Sangat baik! Kamu menguasai bab ini.':pc>=60?'Cukup baik. Ulas lagi bagian yang masih keliru.':'Ayo pelajari kembali materinya.'}</p>${rv.length?'<p>Ulas unit: '+rv.map(k=>`<button class="chip" data-u="${k}">Unit ${k+1}</button>`).join(' ')+'</p>':''}<button class="btn" id="re">Ulangi Kuis</button>`;$$('.chip').forEach(c=>c.onclick=()=>{go('materi');openUnit(+c.dataset.u)});$('#re').onclick=()=>{qi=0;score=0;wrong=[];renderQ()};return;}
  const q=QS[qi];$('#qprog i').style.width=(qi/QS.length*100)+'%';b.innerHTML=`<small>Soal ${qi+1}/${QS.length}</small><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'<p id="fb"></p>';
- $('.opt').forEach(o=>o.onclick=()=>{const k=+o.dataset.i,ok=k===q[2];if(ok)score++;else wrong.push(q[4]);$('.opt').forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add('ok')});if(!ok)o.classList.add('no');$('#qprog i').style.width=((qi+1)/QS.length*100)+'%';
+ $$('.opt').forEach(o=>o.onclick=()=>{const k=+o.dataset.i,ok=k===q[2];if(ok)score++;else wrong.push(q[4]);$$('.opt').forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add('ok')});if(!ok)o.classList.add('no');$('#qprog i').style.width=((qi+1)/QS.length*100)+'%';
   $('#fb').innerHTML=`${ok?' Benar.':' Kurang tepat.'} ${q[3]}<br><button class="btn" id="nx">Lanjut</button>`;$('#nx').onclick=()=>{qi++;renderQ()};});}
 
 /* ===== ANIMATION ===== */
