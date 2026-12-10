@@ -106,9 +106,9 @@ Object.keys(POST).forEach(k=>UNITS[k].b=UNITS[k].b.concat(POST[k]));
 GLOS.push(['Aerosol','Partikel sangat halus di atmosfer, mis. dari letusan gunung api.'],['Efek rumah kaca','Penahanan sebagian panas oleh gas tertentu di atmosfer.'],['Ozon','Gas di stratosfer yang menyerap sebagian besar sinar ultraviolet.'],['Planetesimal','Benda kecil (berukuran kilometer) tahap awal pembentukan planet.'],['Siklus air','Perpindahan air antara hidrosfer, atmosfer, litosfer, dan biosfer.'],['Stromatolit','Struktur berlapis hasil aktivitas mikroba purba.'],['Zona waktu','Wilayah dengan waktu standar yang sama (±15° bujur per jam).']);
 
 /* ===== NAVIGATION ===== */
-function go(p){$$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
-$$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
-$$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(p){$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
+$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#burger').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('scroll',()=>{const h=document.documentElement;$('#readbar').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%';$('#top').style.display=scrollY>300?'block':'none';});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -131,13 +131,13 @@ function openUnit(i){cur=i;const u=UNITS[i];
  $('#content').innerHTML=h;
  $$('#content .tabs button').forEach(b=>b.onclick=()=>{$$('#content .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#tabc').textContent=u.tab[b.dataset.k][1]});
  if($('#chk'))$('#chk').onclick=()=>{$('#ans').hidden=!$('#ans').hidden};
- $$$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
- const R=store.get('refl',{});$$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
+ $$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
+ const R=store.get('refl',{});$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
  $('#prev').onclick=()=>openUnit(i-1);$('#next').onclick=()=>i<UNITS.length-1?openUnit(i+1):go('quiz');
  done.add(i);renderSide($('#search').value);progress();scrollTo(0,0);reveal();}
 
 /* ===== LAB ===== */
-$$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
+$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
 function rotDraw(){const c=$('#cr'),x=c.getContext('2d'),a=+$('#ra').value*Math.PI/180,R=130,cx=180,cy=180;
  x.clearRect(0,0,360,360);x.fillStyle='#E7D8B9';x.beginPath();x.arc(350,180,10,0,7);x.fill();
  x.fillStyle='#315575';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
