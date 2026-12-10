@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EARTHVERSE – Bumi sebagai Ruang Kehidupan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow"></div><canvas id="bg" aria-hidden="true"></canvas>
+<header>
+  <b class="logo">EARTH<span>VERSE</span></b>
+  <button id="burger" aria-label="Menu">☰</button>
+  <nav id="nav">
+    <a data-p="home">Home</a><a data-p="materi">Materi</a><a data-p="lab">Lab</a>
+    <a data-p="video">Video</a><a data-p="quiz">Kuis</a><a data-p="pustaka">Glosarium</a><a data-p="about">About</a>
+  </nav>
+</header>
+<div id="readbar"></div>
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <canvas id="space" aria-hidden="true"></canvas>
+      <div class="ht">
+        <h1>EARTH<span>VERSE</span></h1>
+        <p class="tag">Exploring Earth as a Living Space.</p>
+        <p>Bab digital Geografi Kelas X (Fase E): <b>Bumi sebagai Ruang Kehidupan</b>. Jelajahi pembentukan Bumi, waktu geologi, rotasi, revolusi, dan syarat kehidupan lewat materi, simulasi, dan kuis.</p>
+        <button class="btn" data-go="materi">Mulai Eksplorasi</button>
+        <p class="gold">Progres belajar: <b id="pct">0%</b></p>
+        <div class="track"><i id="pfill"></i></div>
+      </div>
+    </div>
+    <h2>Learning Dashboard</h2>
+    <div id="dash" class="grid"></div>
+  </section>
+
+  <section id="materi" class="page">
+    <div class="layout">
+      <aside><input id="search" type="search" placeholder="Cari materi…"><ul id="side"></ul></aside>
+      <article id="content"></article>
+    </div>
+  </section>
+
+  <section id="lab" class="page">
+    <h2>Interactive Lab</h2>
+    <div class="tabs"><button data-t="rot" class="on">Rotasi</button><button data-t="rev">Revolusi</button><button data-t="tl">Timeline</button></div>
+    <div id="rot" class="tab">
+      <p>Geser untuk memutar Bumi (tampak dari kutub utara). Matahari di kanan; titik kuning adalah posisi Jakarta secara kasar.</p>
+      <canvas id="cr" width="360" height="360"></canvas>
+      <input id="ra" type="range" min="0" max="359" value="0"><p id="rt" class="gold"></p>
+    </div>
+    <div id="rev" class="tab" hidden>
+      <p>Geser hari dalam setahun. Perhatikan deklinasi Matahari dan panjang siang. Musim terutama disebabkan oleh kemiringan sumbu (23,4°) dan revolusi, bukan jarak ke Matahari.</p>
+      <canvas id="cv" width="420" height="300"></canvas>
+      <input id="rv" type="range" min="0" max="364" value="79"><p id="rvt" class="gold"></p>
+    </div>
+    <div id="tl" class="tab" hidden>
+      <div id="tlist" class="tlist"></div><div id="tinfo" class="card"></div>
+    </div>
+  </section>
+
+  <section id="video" class="page">
+    <h2>Video Learning</h2>
+    <div class="card">
+      <div id="vwrap" class="vid"><p>[MASUKKAN LINK VIDEO PEMBELAJARAN DI SINI]</p></div>
+      <input id="vurl" placeholder="Tempel tautan YouTube (youtube.com/watch?v=… atau youtu.be/…)">
+      <button class="btn" id="vbtn">Tampilkan Video</button>
+      <h3>Setelah menonton</h3>
+      <ol><li>Peristiwa apa yang paling mengubah kondisi Bumi?</li><li>Bagaimana fenomena itu memengaruhi kehidupan manusia?</li></ol>
+    </div>
+  </section>
+
+  <section id="quiz" class="page">
+    <h2>Knowledge Check</h2>
+    <div id="qbox" class="card"></div>
+  </section>
+
+  <section id="pustaka" class="page">
+    <h2>Glosarium</h2><dl id="gl"></dl>
+   
+    </ul>
+  </section>
+
+  <section id="about" class="page">
+    <h2>About</h2>
+    <div class="card">
+      <p>Media pembelajaran digital Geografi Kelas X SMA/MA, Fase E: Bumi sebagai Ruang Kehidupan.</p>
+      <h3>KELOMPOK 8</h3>
+      <ol><li>Debby Zafirah Elnanda (1402625122)</li><li>Firzi Ramananda (1402625040)</li><li>Adlini Leidiya Zikri (1402625147)</li><li>Zahwa Annasya (1402625005)</li></ol>
+      <p>Mata Kuliah: Media Pembelajaran Geografi<br>Materi: Bumi sebagai Ruang Kehidupan<br>Dosen Pengampu: Dr. Aris Munandar, M.Si & Rahmad Hidayat, M.Pd</p>
+    </div>
+  </section>
+</main>
+<footer>EARTHVERSE · Kelompok 8 · Media Pembelajaran Geografi</footer>
+<button id="top" aria-label="Kembali ke atas">↑</button>
+<div id="vmodal" role="dialog" aria-modal="true" aria-label="Pemutar video"><div class="vwin"><button class="vx" aria-label="Tutup video">✕</button><div class="vbox"></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
