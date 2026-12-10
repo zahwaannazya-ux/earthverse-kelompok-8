@@ -106,9 +106,9 @@ Object.keys(POST).forEach(k=>UNITS[k].b=UNITS[k].b.concat(POST[k]));
 GLOS.push(['Aerosol','Partikel sangat halus di atmosfer, mis. dari letusan gunung api.'],['Efek rumah kaca','Penahanan sebagian panas oleh gas tertentu di atmosfer.'],['Ozon','Gas di stratosfer yang menyerap sebagian besar sinar ultraviolet.'],['Planetesimal','Benda kecil (berukuran kilometer) tahap awal pembentukan planet.'],['Siklus air','Perpindahan air antara hidrosfer, atmosfer, litosfer, dan biosfer.'],['Stromatolit','Struktur berlapis hasil aktivitas mikroba purba.'],['Zona waktu','Wilayah dengan waktu standar yang sama (±15° bujur per jam).']);
 
 /* ===== NAVIGATION ===== */
-function go(p){$$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
-$$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
-$$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function go(p){$$('.page').forEach(e=>e.classList.toggle('on',e.id===p));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));$('#nav').classList.remove('open');scrollTo(0,0);if(p==='materi'&&!cur)openUnit(0);reveal();}
+$$('nav a').forEach(a=>a.onclick=()=>go(a.dataset.p));
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#burger').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('scroll',()=>{const h=document.documentElement;$('#readbar').style.width=(scrollY/(h.scrollHeight-innerHeight||1)*100)+'%';$('#top').style.display=scrollY>300?'block':'none';});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -116,7 +116,7 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 /* ===== UNITS & PROGRESS ===== */
 let cur=null;const done=new Set(store.get('done',[]));
 function progress(){const p=Math.round(done.size/UNITS.length*100);$('#pct').textContent=p+'%';$('#pfill').style.width=p+'%';store.set('done',[...done]);renderDash();}
-function renderDash(){$('#dash').innerHTML=UNITS.map((u,i)=>i===0?`<div class="unit feat ${done.has(i)?'done':''}" data-i="${i}"><b>01</b><div class="ft">${u.t}<small>${u.g}</small></div></div>`:`<div class="unit ${done.has(i)?'done':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><div>${u.t}<small>${u.g}</small></div></div>`).join('');$$('.unit').forEach(e=>e.onclick=()=>{go('materi');openUnit(+e.dataset.i)});}
+function renderDash(){$('#dash').innerHTML=UNITS.map((u,i)=>`<button type="button" class="unit ${done.has(i)?'done':''}" data-i="${i}"><span class="uh"><span class="un">Unit ${String(i+1).padStart(2,'0')}</span><span class="uc" aria-label="${done.has(i)?'Sudah dibuka':'Belum dibuka'}"></span></span><span class="ut">${u.t}</span><span class="ug">${u.g}</span><span class="ua">${done.has(i)?'Buka lagi':'Mulai belajar'} <span aria-hidden="true">→</span></span></button>`).join('');$$('.unit').forEach(e=>e.onclick=()=>{go('materi');openUnit(+e.dataset.i)});}
 function renderSide(q=''){q=q.toLowerCase();$('#side').innerHTML=UNITS.map((u,i)=>[i,u]).filter(([i,u])=>(u.t+u.b.join(' ')+u.q).toLowerCase().includes(q)).map(([i,u])=>`<li data-i="${i}" class="${i===cur?'on':''}">${i+1}. ${u.t}</li>`).join('')||'<li>Tidak ditemukan</li>';$$('#side li[data-i]').forEach(l=>l.onclick=()=>openUnit(+l.dataset.i));}
 $('#search').oninput=e=>renderSide(e.target.value);
 function recap(){return `<h3>Peta Konsep</h3><div class="chips">${UNITS.slice(0,6).map((u,k)=>`<button class="chip" data-u="${k}">${k+1}. ${u.t}</button>`).join('<span>→</span>')}</div><h3>Ringkasan</h3><ul>${UNITS.slice(0,6).map(u=>`<li>${u.s}</li>`).join('')}</ul><h3>Refleksi Pembelajaran</h3>${['Konsep apa yang paling mengubah cara pandangmu tentang Bumi?','Fenomena apa di sekitarmu yang kini bisa kamu jelaskan?','Bagian mana yang masih membingungkan?'].map((q,k)=>`<label>${q}<textarea data-r="${k}" rows="2"></textarea></label>`).join('')}<p id="rs" class="gold"></p>`;}
@@ -131,13 +131,13 @@ function openUnit(i){cur=i;const u=UNITS[i];
  $('#content').innerHTML=h;
  $$('#content .tabs button').forEach(b=>b.onclick=()=>{$$('#content .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#tabc').textContent=u.tab[b.dataset.k][1]});
  if($('#chk'))$('#chk').onclick=()=>{$('#ans').hidden=!$('#ans').hidden};
- $$$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
- const R=store.get('refl',{});$$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
+ $$('.chip').forEach(c=>c.onclick=()=>openUnit(+c.dataset.u));
+ const R=store.get('refl',{});$$('textarea[data-r]').forEach(t=>{t.value=R[t.dataset.r]||'';t.oninput=()=>{R[t.dataset.r]=t.value;store.set('refl',R);$('#rs').textContent='Tersimpan di perangkat ini.'}});
  $('#prev').onclick=()=>openUnit(i-1);$('#next').onclick=()=>i<UNITS.length-1?openUnit(i+1):go('quiz');
  done.add(i);renderSide($('#search').value);progress();scrollTo(0,0);reveal();}
 
 /* ===== LAB ===== */
-$$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
+$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.hidden=t.id!==b.dataset.t);});
 function rotDraw(){const c=$('#cr'),x=c.getContext('2d'),a=+$('#ra').value*Math.PI/180,R=130,cx=180,cy=180;
  x.clearRect(0,0,360,360);x.fillStyle='#E7D8B9';x.beginPath();x.arc(350,180,10,0,7);x.fill();
  x.fillStyle='#315575';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
@@ -186,8 +186,8 @@ const PL=[{r:.11,s:4,c:'#B8A98F',v:4.15},{r:.17,s:6.5,c:'#E7D8B9',v:1.63},{r:.24
 function size(){W=innerWidth;H=innerHeight;bg.width=W*DPR;bg.height=H*DPR;bx.setTransform(DPR,0,0,DPR,0,0);const b=sp.getBoundingClientRect();SW=b.width;SH=b.height;sp.width=SW*DPR;sp.height=SH*DPR;sx.setTransform(DPR,0,0,DPR,0,0)}
 addEventListener('resize',()=>{size();if(RM)loop(0)});
 if(!RM)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
-function drawBG(t){bx.clearRect(0,0,W,H);ST.forEach(s=>{bx.globalAlpha=s.o*(.55+.45*Math.sin(t/1200*(.5+s.d)+s.p));bx.fillStyle=s.d>.85?'#E7D8B9':'#cfe0f2';bx.beginPath();bx.arc(s.x*W+tx*s.d*16,s.y*H+ty*s.d*16,s.r,0,7);bx.fill()});
- PA.forEach(p=>{const y=((p.y-t*p.v)%1+1)%1,X=p.x*W,Y=y*H;bx.globalAlpha=.3+.2*Math.sin(t/900+p.p);const g=bx.createRadialGradient(X,Y,0,X,Y,p.r*5);g.addColorStop(0,'rgba(231,216,185,.7)');g.addColorStop(1,'rgba(231,216,185,0)');bx.fillStyle=g;bx.beginPath();bx.arc(X,Y,p.r*5,0,7);bx.fill()});bx.globalAlpha=1}
+function drawBG(t){bx.clearRect(0,0,W,H);ST.forEach(s=>{const tw=.5+.5*Math.sin(t/(700+s.d*1600)+s.p);bx.globalAlpha=s.o*(.15+.85*tw*tw);bx.fillStyle=s.d>.85?'#E7D8B9':'#cfe0f2';const X=s.x*W,Y=s.y*H;bx.beginPath();bx.arc(X,Y,s.r,0,7);bx.fill();if(s.r>1.2&&tw>.8){bx.globalAlpha=s.o*(tw-.8)*2.5;bx.fillRect(X-s.r*3,Y-.3,s.r*6,.6);bx.fillRect(X-.3,Y-s.r*3,.6,s.r*6)}});
+ PA.forEach(p=>{const X=p.x*W,Y=p.y*H;bx.globalAlpha=.12+.2*(.5+.5*Math.sin(t/1400+p.p));const g=bx.createRadialGradient(X,Y,0,X,Y,p.r*5);g.addColorStop(0,'rgba(231,216,185,.7)');g.addColorStop(1,'rgba(231,216,185,0)');bx.fillStyle=g;bx.beginPath();bx.arc(X,Y,p.r*5,0,7);bx.fill()});bx.globalAlpha=1}
 function ball(x,y,r,c,lx,ly){const hx=x+lx*r*.5,hy=y+ly*r*.5,g=sx.createRadialGradient(hx,hy,r*.1,hx,hy,r*1.8);g.addColorStop(0,c);g.addColorStop(1,'#04080f');sx.fillStyle=g;sx.beginPath();sx.arc(x,y,r,0,7);sx.fill()}
 function drawHero(t){sx.clearRect(0,0,SW,SH);const m=SW<760,cx=(m?SW*.5:SW*.76)+tx*10,cy=SH*.5+ty*6,sc=m?SW*.95:SW*.62,k=m?.28:.3,rot=-.12,co=Math.cos(rot),si=Math.sin(rot),q=m?.75:1;
  sx.lineWidth=1;sx.strokeStyle='rgba(165,139,98,.22)';PL.forEach(p=>{sx.beginPath();sx.ellipse(cx,cy,p.r*sc,p.r*sc*k,rot,0,7);sx.stroke()});
