@@ -1,0 +1,15 @@
+{
+  "name": "earthverse",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EARTHVERSE - Bumi sebagai Ruang Kehidupan (media pembelajaran Geografi)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
