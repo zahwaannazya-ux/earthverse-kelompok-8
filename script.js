@@ -173,7 +173,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
 
 
 /* ===== PENCATATAN KE GOOGLE SHEETS ===== */
-const SHEET_URL='';              // tempel URL Web App Apps Script di sini (berakhiran /exec)
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx8pIMypDSA_d5qq9fqrjXdlEPtlwf5tdmXlLRg6nHUfonDtUicf-ayQZvW24dwaoNCFg/exec';
 const SHEET_TOKEN='earthverse-kelompok8'; // harus sama dengan KUNCI di Code.gs
 const ident=()=>store.get('ident',null);
 async function push(rec){if(!SHEET_URL)return 'lokal';try{const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)});const j=await r.json();if(!j.ok)throw 0;return 'ok'}catch(e){const q=store.get('outbox',[]);if(!q.some(x=>x.id===rec.id)){q.push(rec);store.set('outbox',q)}return 'gagal'}}
