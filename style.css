@@ -239,3 +239,10 @@ aside{width:100%;position:static}
 .opt{padding:.95rem .9rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* Form identitas kuis */
+#qbox label{display:block;margin:.7rem 0;font-size:.9rem;color:var(--txt-dim)}
+#qbox input{display:block;width:100%;max-width:380px;margin-top:.3rem;padding:.7rem .95rem;border-radius:14px;border:1px solid var(--hair);background:rgba(4,7,15,.5);color:var(--txt);font:inherit;outline:0;transition:border-color .3s}
+#qbox input:focus{border-color:var(--volt)}
+#ks{margin:.4rem 0 .8rem;font-size:.92rem}
+#rk{margin-top:.4rem}
